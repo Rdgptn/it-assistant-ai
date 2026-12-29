@@ -17,9 +17,10 @@ spring:
       ddl-auto: none
 
 server:
-  port: ${SERVER_PORT:8080}
-  # Uso local: a aplicação não fica exposta na rede.
-  address: 127.0.0.1
+  # Render fornece PORT; SERVER_PORT continua sendo usado no desenvolvimento local.
+  port: ${PORT:${SERVER_PORT:8080}}
+  # O padrão local permanece restrito à máquina; o Render sobrescreve com 0.0.0.0.
+  address: ${SERVER_ADDRESS:127.0.0.1}
 
 security:
   jwt:

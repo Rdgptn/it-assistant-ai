@@ -64,6 +64,14 @@ Menu lateral recolhível no computador, menu deslizante no celular e tema claro 
 
 Testes do frontend (permissões de acesso): `cd frontend && npm install && npm test`.
 
+## Publicação para demonstração
+
+O frontend pode ser publicado no GitHub Pages pelo workflow em `.github/workflows/deploy-pages.yml`. A API Java é hospedada separadamente pelo Blueprint `render.yaml`, usando Docker e o plano gratuito do Render.
+
+Para criar a API, no Render escolha **New > Blueprint** e conecte este repositório. Informe `DB_PASSWORD` e, se quiser habilitar o Gemini, `CLOUD_AI_API_KEY` diretamente no painel do Render; não salve esses valores no GitHub. Depois que o Render fornecer a URL pública da API, adicione-a como variável `API_BASE_URL` nas configurações do repositório GitHub e execute novamente o workflow do Pages.
+
+O serviço gratuito do Render entra em repouso após 15 minutos sem tráfego e pode levar cerca de um minuto para responder à primeira chamada. Esta publicação é demonstrativa, não para produção.
+
 ## Requisitos
 
 - JDK 21
