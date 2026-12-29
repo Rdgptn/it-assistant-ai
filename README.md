@@ -66,11 +66,19 @@ Testes do frontend (permissões de acesso): `cd frontend && npm install && npm t
 
 ## Publicação para demonstração
 
-O frontend pode ser publicado no GitHub Pages pelo workflow em `.github/workflows/deploy-pages.yml`. A API Java é hospedada separadamente pelo Blueprint `render.yaml`, usando Docker e o plano gratuito do Render.
+O frontend é publicado no GitHub Pages pelo workflow `.github/workflows/deploy-pages.yml`. O backend Java usa o Dockerfile da raiz e pode ser publicado no Railway conectando este repositório.
 
-Para criar a API, no Render escolha **New > Blueprint** e conecte este repositório. Informe `DB_PASSWORD` e, se quiser habilitar o Gemini, `CLOUD_AI_API_KEY` diretamente no painel do Render; não salve esses valores no GitHub. Depois que o Render fornecer a URL pública da API, adicione-a como variável `API_BASE_URL` nas configurações do repositório GitHub e execute novamente o workflow do Pages.
+O plano Railway Free custa US$ 0 e não exige cartão. Ele concede até US$ 5 de créditos de uso por ciclo; cada serviço tem limite de 1 vCPU e 0,5 GB de RAM. O container pode dormir após 5–10 minutos sem tráfego de saída e acorda quando recebe outra chamada. Se o consumo alcançar os créditos do ciclo, o serviço para até a renovação ou uma mudança de plano. Portanto, é gratuito enquanto permanecer no Free, mas pode ficar indisponível entre acessos ou após esgotar os créditos; não faça upgrade nem adicione cartão para esta demonstração.
 
-O serviço gratuito do Render entra em repouso após 15 minutos sem tráfego e pode levar cerca de um minuto para responder à primeira chamada. Esta publicação é demonstrativa, não para produção.
+Passos para publicar:
+
+1. Entre em [railway.com](https://railway.com/) com GitHub e crie um projeto a partir do repositório `Rdgptn/it-assistant-ai`. O Railway detecta o `Dockerfile` da raiz.
+2. Mantenha o projeto no plano **Free**. Em **Variables**, configure `DB_URL` e `DB_USER` com os valores do `.env.example`, e informe `DB_PASSWORD` diretamente no painel seguro do Railway. Não coloque senhas ou tokens neste repositório, em issues ou no chat.
+3. Configure `CORS_ALLOWED_ORIGINS=https://rdgptn.github.io` e `AI_SCHEDULE_ZONE=America/Sao_Paulo`. Para habilitar a IA Gemini, defina `CLOUD_AI_PROVIDER=gemini` e informe `CLOUD_AI_API_KEY` diretamente no painel; essa chave é opcional para a demonstração.
+4. Em **Settings > Networking**, gere um domínio público para a API e confirme que `/api/health` responde.
+5. No GitHub, defina a variável de repositório `API_BASE_URL` com a URL Railway, sem barra final, e execute novamente o workflow **Deploy frontend to GitHub Pages**. A página usa `https://rdgptn.github.io/it-assistant-ai/`.
+
+As credenciais e variáveis secretas devem permanecer no painel Railway. A publicação é demonstrativa, não está preparada para produção, e a primeira chamada após o repouso pode demorar.
 
 ## Requisitos
 
